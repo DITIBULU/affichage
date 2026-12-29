@@ -34,7 +34,7 @@ window.CONFIG = {
   /* Heure de début de la prière : 0 = à l'heure exacte de l'ezan,
      nombre = minutes après l'ezan, heure fixe "HH:MM",
      ou "gunes-30" = 30 minutes avant Güneş (Sabah namazı) */
-  iqama: { fajr: "gunes-30", dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
+  iqama: { fajr: "07:30", dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
   afficherKamet: false,     // true = afficher une 2e colonne « Kamet » dans le tableau
   ecranAvantKamet: 15,      // l'écran « Namaza kalan süre » apparaît au plus 15 min avant le début
 

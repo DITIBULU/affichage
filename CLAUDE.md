@@ -21,7 +21,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
 - Textes **bilingues, turc d'abord** : `{ fr: "…", tr: "…" }` (`languePrincipale: "tr"`).
 - Noms des prières : İmsak, **Güneş** (pas « Sabah »), Öğle, İkindi, Akşam, Yatsı, Cuma.
 - Une seule heure par prière (pas de colonne Kamet, `afficherKamet: false`) ; la prière
-  commence à l'heure affichée. Exception : Sabah namazı = Güneş − 30 min (`iqama.fajr: "gunes-30"`).
+  commence à l'heure affichée. Exception : Sabah namazı à heure fixe, 07:30 pour le moment (`iqama.fajr: "07:30"`).
 - Hadiths et versets : faire valider par l'imam ; toujours indiquer la source.
 - Tout élément peut être désactivé sans être supprimé avec `actif: false`.
 - Veille de nuit : `config.veille` (écran noir, ou télé éteinte via Fully Kiosk `fully.turnScreenOff`).
