@@ -30,7 +30,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
 - Hadiths et versets : faire valider par l'imam ; toujours indiquer la source.
 - Tout élément peut être désactivé sans être supprimé avec `actif: false`.
 - Veille de nuit : `config.veille` (écran noir, ou télé éteinte via Fully Kiosk `fully.turnScreenOff`).
-- Écran « Prière en cours » : `config.afficherEcranPriere`, sur `false` car la télé est dans le hall. À remettre sur `true` pour une télé dans la salle de prière (site commun à toutes les télés : prévoir alors un réglage par écran).
+- Écrans plein écran « Prière en cours » (`config.afficherEcranPriere`) et compte à rebours / hutbe (`config.afficherEcranAttente`) : sur `false` car la télé est dans le hall. Les remettre sur `true` pour une télé dans la salle de prière (site commun à toutes les télés : prévoir alors un réglage par écran).
 - Rotation : liste simple, chaque diapositive une fois par tour, dans l ordre `config.ordre`.
 - Affiche modifiée sans changer de nom : augmenter `?v=` dans `config.affiches`, sinon la télé garde l'ancienne image.
 - Affiches d'événements datés : ajouter `du` / `au` (format `AAAA-MM-JJ`) pour qu'elles
