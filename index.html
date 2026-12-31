@@ -658,7 +658,7 @@ document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") 
 })();
 
 /* ---------- Veille de nuit ----------
-   Entre la fin de Yatsı (+ apresYatsi min) et İmsak (− avantImsak min), l'écran devient noir.
+   Entre la fin de Yatsı (+ apresYatsi min) et la prière du matin (− avantSabah min), l'écran devient noir.
    Si la page tourne dans Fully Kiosk Browser (Android / Google TV) avec l'interface JavaScript
    activée, l'écran de la télé est réellement éteint puis rallumé. */
 var enVeille = null;
@@ -666,8 +666,8 @@ function veilleState(t) {
   var v = C.veille;
   if (!v || !v.actif) return false;
   var debut = today.iqama.isha + finPriere("isha") + val(v.apresYatsi, 30) * 60000;
-  var finMatin = today.adhan.fajr - val(v.avantImsak, 30) * 60000;
-  var finSoir = tomorrow.adhan.fajr - val(v.avantImsak, 30) * 60000;
+  var finMatin = today.iqama.fajr - val(v.avantSabah, 30) * 60000;
+  var finSoir = tomorrow.iqama.fajr - val(v.avantSabah, 30) * 60000;
   return t < finMatin || (t >= debut && t < finSoir);
 }
 function updateVeille(t) {

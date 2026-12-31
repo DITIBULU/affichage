@@ -29,7 +29,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
 - Vendredi : la ligne Öğle garde son heure officielle, la Cuma est à la même heure (`joumoua.heure: "ogle"`) : encadré « CUMA », sans italique ni heure. Noms : turc puis français sur une ligne, sans alphabet arabe.
 - Hadiths et versets : faire valider par l'imam ; toujours indiquer la source.
 - Tout élément peut être désactivé sans être supprimé avec `actif: false`.
-- Veille de nuit : `config.veille` (écran noir, ou télé éteinte via Fully Kiosk `fully.turnScreenOff`).
+- Veille de nuit : `config.veille` (écran noir, ou télé éteinte via Fully Kiosk `fully.turnScreenOff`). Rallumage `avantSabah` minutes avant la prière du matin (`iqama.fajr`), puis allumé toute la journée.
 - Écrans plein écran « Prière en cours » (`config.afficherEcranPriere`) et compte à rebours / hutbe (`config.afficherEcranAttente`) : sur `false` car la télé est dans le hall. Les remettre sur `true` pour une télé dans la salle de prière (site commun à toutes les télés : prévoir alors un réglage par écran).
 - Rotation : liste simple, chaque diapositive une fois par tour, dans l ordre `config.ordre`.
 - Affiche modifiée sans changer de nom : augmenter `?v=` dans `config.affiches`, sinon la télé garde l'ancienne image.
