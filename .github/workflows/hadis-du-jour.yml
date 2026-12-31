@@ -1,0 +1,43 @@
+name: Hadis du jour
+
+# Hadis-i Şerif du jour publié par Diyanet. Plusieurs passages, car GitHub lance souvent
+# les tâches programmées avec du retard ; sans nouveauté, rien n'est publié.
+on:
+  schedule:
+    - cron: "12 21 * * *"
+    - cron: "37 23 * * *"
+    - cron: "18 3 * * *"
+    - cron: "43 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: hadis-du-jour
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire le hadis du jour sur Diyanet
+        run: python3 outils/hadis_du_jour.py
+
+      - name: Publier si quelque chose a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add hadis-du-jour.js
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Hadis du jour Diyanet"
+          git pull --rebase
+          git push
+          # relance la publication du site
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

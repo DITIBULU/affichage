@@ -15,6 +15,8 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
   Ordre : İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı.
 - Plein écran : un clic / touche OK. En plein écran, une mise à jour s'affiche dans un cadre (`recharger`) pour ne pas en sortir.
 - `sw.js` : copie de secours dans la télé, pour un affichage sans wifi (internet reste prioritaire).
+- `hadis-du-jour.js` : « Hadis-i Şerif » du jour de Diyanet, mis à jour par `.github/workflows/hadis-du-jour.yml`.
+  Turc uniquement (Diyanet ne publie pas de français) : ne pas ajouter de traduction automatique.
 - `affiches/` : images affichées en plein cadre (JPG, PNG, WEBP, SVG), listées dans
   `config.affiches`. Format idéal : paysage 1280×800 ; le portrait est accepté.
 - `logo.jpg` : logo de l'association.

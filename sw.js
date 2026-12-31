@@ -2,7 +2,7 @@
    Internet d'abord ; si le wifi est coupé (ou trop lent), on sert la dernière copie connue.
    Les vérifications de mise à jour de la page (fetch) ne passent jamais par la copie. */
 const CACHE = "affichage-secours-1";
-const BASE = ["index.html", "config.js", "horaires-officiels.js", "logo.jpg"];
+const BASE = ["index.html", "config.js", "horaires-officiels.js", "hadis-du-jour.js", "logo.jpg"];
 const DELAI = 12000;   // au-delà, on utilise la copie si elle existe
 const POLICES = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
 

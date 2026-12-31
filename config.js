@@ -124,6 +124,7 @@ window.CONFIG = {
 
   /* ---------- Hadiths · Hadis-i Şerifler ----------
      Faites valider les textes et traductions par l'imam avant diffusion. */
+  hadisDuJour: true,   // hadis du jour de Diyanet (turc uniquement) ; false = la liste ci-dessous
   hadiths: [
     { ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
       fr: "Les actes ne valent que par les intentions.",

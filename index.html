@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script>/* toujours charger la dernière version (pas de cache) */ document.write('<script src="config.js?v=' + Date.now() + '"><\/script><script src="horaires-officiels.js?v=' + Date.now() + '"><\/script>');</script>
+<script>/* toujours charger la dernière version (pas de cache) */ document.write('<script src="config.js?v=' + Date.now() + '"><\/script><script src="horaires-officiels.js?v=' + Date.now() + '"><\/script><script src="hadis-du-jour.js?v=' + Date.now() + '"><\/script>');</script>
 <style>
 :root{
   --bg:#2a0d12; --deep:#0d0405; --panel:rgba(255,255,255,.035); --line:rgba(232,64,74,.28);
@@ -554,6 +554,11 @@ var frDay = new Intl.DateTimeFormat("fr-FR", {weekday: "long", timeZone: "UTC"})
 
 function renderSlide(s) {
   if (s.type === "hadiths") {
+    if (s.dujour) {
+      var n = s.tr.length, px = n < 90 ? 62 : n < 180 ? 52 : n < 320 ? 43 : n < 480 ? 36 : 30;
+      return '<div class="slide hadith"><div class="kicker">' + A("Hadith du jour", "Günün Hadisi") + ' <span class="ar">ﷺ</span> · ' + B("Hadith du jour", "Günün Hadisi") + "</div>" + ORN +
+        '<div class="fr" style="font-size:' + px + 'px">« ' + esc(s.tr) + ' »</div><div class="src">' + esc(s.source) + " · Diyanet İşleri Başkanlığı</div></div>";
+    }
     var h1 = L1(s), h2 = L2(s);
     return '<div class="slide hadith"><div class="kicker">' + A("Hadith du Prophète", "Hadis-i Şerif") + ' <span class="ar">ﷺ</span> · ' + B("Hadith du Prophète", "Hadis-i Şerif") + "</div>" +
       (s.ar ? '<div class="ar">' + esc(s.ar) + "</div>" : "") + ORN + '<div class="fr">« ' + esc(h1) + ' »</div>' +
@@ -589,10 +594,21 @@ function renderSlide(s) {
    L'ordre des catégories se règle dans config.js (ordre). */
 function active(it) { return it.actif !== false && (!it.du || todayKey >= it.du) && (!it.au || todayKey <= it.au); }
 var playlist = [], pos = 0;
+/* Hadis du jour de Diyanet (hadis-du-jour.js) : celui d'aujourd'hui, sinon le dernier reçu
+   depuis moins de 4 jours ; à défaut, la liste de config.js. */
+function hadisDuJour() {
+  var H = window.HADIS_DU_JOUR;
+  if (!C.hadisDuJour || !H) return null;
+  var limite = new Date(Date.parse(todayKey) - 3 * 86400000).toISOString().slice(0, 10);
+  var d = Object.keys(H).filter(function (k) { return k <= todayKey && k >= limite; }).sort().pop();
+  return d ? {type: "hadiths", dujour: true, tr: H[d].tr, source: H[d].source} : null;
+}
 function buildPlaylist() {
   var ordre = C.ordre || ["annonces", "affiches", "hadiths", "conduites", "meteo"], list = [];
   ordre.forEach(function (cat) {
     if (cat === "meteo") { if (wx) list.push({type: "meteo"}); return; }
+    var hj = cat === "hadiths" && hadisDuJour();
+    if (hj) { list.push(hj); return; }
     (C[cat] || []).filter(active).forEach(function (it) {
       var def = {type: cat};
       for (var k in it) def[k] = it[k];
@@ -710,7 +726,7 @@ function recharger() {
 var signature = null;
 function verifierMiseAJour() {
   if (simOffset || ovKey || CADRE) return;   // dans un cadre, la page du dessus s'en charge
-  Promise.all(["index.html", "config.js", "horaires-officiels.js"].map(function (f) {
+  Promise.all(["index.html", "config.js", "horaires-officiels.js", "hadis-du-jour.js"].map(function (f) {
     return fetch(f + "?v=" + Date.now(), {cache: "no-store"}).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.text();
