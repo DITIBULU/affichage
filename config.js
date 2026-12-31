@@ -10,7 +10,7 @@ window.CONFIG = {
   languePrincipale: "tr",   // "tr" = turc en grand, français en dessous · "fr" = l'inverse
 
   mosquee: {
-    nom: "Grande Mosquée DITIB de Montargis",
+    nom: "Mosquée DITIB Montargis",
     nomTr: "DİTİB ULU Camii",
     ville: "Montargis",
     logo: "logo.jpg"
