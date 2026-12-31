@@ -131,6 +131,7 @@ aside{display:flex;flex-direction:column;gap:12px;min-height:0}
 .row .n .fr{font-size:31px;font-weight:500}
 .row .n .tr{font-size:27px}
 .row .n .sb{margin-left:auto;font-size:22px;font-weight:600;color:var(--accent2);background:rgba(var(--glow),.18);border:1px solid rgba(var(--glow),.45);border-radius:10px;padding:2px 8px;white-space:nowrap}
+.row[data-k="dhuhr"] .n .sb{margin-right:46px}
 .row .a{font-size:36px;font-weight:600;text-align:right}
 .row .i{font-size:30px;color:var(--muted);text-align:right}
 .one .thead,.one .row{grid-template-columns:1fr 170px}.one .row .i{display:none}.one .row .a{font-size:40px}
@@ -413,7 +414,7 @@ function renderRows(day) {
   $("rows").innerHTML = PRIERES.map(function (p) {
     /* le vendredi : Öğle garde son heure officielle, la Cuma est dans l'encadré */
     var h = p.k === "dhuhr" && day.ogle ? day.ogle : day.adhan[p.k];
-    var note = p.sun && day.iqama.fajr !== day.adhan.fajr ? "Sabah " + hm(day.iqama.fajr) : p.k === "dhuhr" && day.ogle ? "<i>Cuma</i>" + (day.adhan.dhuhr !== day.ogle ? " " + hm(day.adhan.dhuhr) : "") : "";
+    var note = p.sun && day.iqama.fajr !== day.adhan.fajr ? "Sabah " + hm(day.iqama.fajr) : p.k === "dhuhr" && day.ogle ? "<i>CUMA</i>" + (day.adhan.dhuhr !== day.ogle ? " " + hm(day.adhan.dhuhr) : "") : "";
     return '<div class="row' + (p.sun ? " sun" : "") + '" data-k="' + p.k + '"><div class="n"><span class="fr">' + A(p.fr, p.tr) +
       '</span><span class="tr">' + B(p.fr, p.tr) + "</span>" +
       (note ? '<span class="sb">' + note + "</span>" : "") + '</div><div class="a">' + hm(h) +
