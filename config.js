@@ -49,7 +49,7 @@ window.CONFIG = {
   /* Veille de nuit : écran noir (ou télé éteinte avec Fully Kiosk) de la fin de Yatsı jusqu avant İmsak.
      apresYatsi = minutes après la fin de l écran de prière de Yatsı, avantImsak = minutes avant İmsak.
      À désactiver pendant le Ramadan (teravih, sahur). */
-  veille: { actif: false, apresYatsi: 30, avantImsak: 30 },
+  veille: { actif: true, apresYatsi: 30, avantImsak: 30 },
 
   /* Ordre de passage : chaque diapositive passe une fois par tour, dans cet ordre */
   ordre: ["annonces", "affiches", "hadiths", "conduites", "meteo"],
