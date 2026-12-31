@@ -83,10 +83,9 @@ window.CONFIG = {
     { fichier: "affiches/rangs.svg" },
     { fichier: "affiches/stationnement.svg" },
     { fichier: "affiches/portes.svg" },
-    { fichier: "affiches/sabah-namazi.webp" },
     { fichier: "affiches/chaussettes.svg" },
     { fichier: "affiches/telephone.svg" },
-    { fichier: "affiches/exemple-affiche.svg", actif: false }   // remplacée par Sabah Namazı comme exemple
+    { fichier: "affiches/exemple-affiche.svg", actif: false }
     // { fichier: "affiches/kermesse.jpg", du: "2026-11-01", au: "2026-11-20" }
   ],
 
