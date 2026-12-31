@@ -237,9 +237,19 @@ function fit() {
   $("stage").style.transform = "translate(" + (w - 1920 * s) / 2 + "px," + (h - 1080 * s) / 2 + "px) scale(" + s + ")";
 }
 addEventListener("resize", fit); if (window.visualViewport) visualViewport.addEventListener("resize", fit); fit();
+/* Plein écran : un clic (touche OK de la télécommande) ou Entrée. Double-clic, Échap ou Retour pour quitter.
+   DOC : quand la page est rechargée dans un cadre (voir recharger), le plein écran est tenu par la page du dessus. */
+var CADRE = window.top !== window, DOC = CADRE ? window.top.document : document, pleinDepuis = 0;
+function pleinEcran() {
+  if (DOC.fullscreenElement || !DOC.documentElement.requestFullscreen) return;
+  pleinDepuis = Date.now();
+  var p = DOC.documentElement.requestFullscreen();
+  if (p && p.catch) p.catch(function () {});
+}
+document.addEventListener("click", pleinEcran);
+document.addEventListener("keydown", function (e) { if (e.key === "Enter") pleinEcran(); });
 document.addEventListener("dblclick", function () {
-  if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {});
-  else document.exitFullscreen();
+  if (DOC.fullscreenElement && Date.now() - pleinDepuis > 1500) DOC.exitFullscreen();
 });
 
 /* ---------- Fuseau horaire ---------- */
@@ -661,7 +671,7 @@ function tick() {
   updatePrayers(t);
   updateOverlay(t);
   updateVeille(t);
-  if (!simOffset && z.h === 3 && z.mi === 30 && z.s === 0) recharger();
+  if (!simOffset && !CADRE && z.h === 3 && z.mi === 30 && z.s === 0) recharger();
   setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
 }
 tick();
@@ -680,13 +690,26 @@ function recharger() {
     if (ovKey) { setTimeout(tenter, 60000); return; }   // jamais pendant une prière
     fetch("index.html?v=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
       if (t.indexOf('id="stage"') < 0) throw new Error("page incomplète");
-      location.replace(location.pathname + "?v=" + Date.now());
+      var adresse = location.pathname + "?v=" + Date.now();
+      if (!document.fullscreenElement) { location.replace(adresse); return; }
+      /* En plein écran, recharger ferait revenir la barre du navigateur :
+         la nouvelle version s'affiche dans un cadre, sans quitter le plein écran. */
+      var ancien = $("cadre"), cadre = document.createElement("iframe");
+      cadre.setAttribute("allow", "fullscreen");
+      cadre.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;border:0;z-index:99;background:#000";
+      cadre.onload = function () {
+        if (ancien) ancien.remove();
+        cadre.id = "cadre"; $("stage").style.display = "none";
+        window.COPIE_SECOURS = false; signature = null; rechargePrevue = false;
+      };
+      cadre.src = adresse;
+      document.body.appendChild(cadre);
     }).catch(function () { setTimeout(tenter, 60000); });
   })();
 }
 var signature = null;
 function verifierMiseAJour() {
-  if (simOffset || ovKey) return;
+  if (simOffset || ovKey || CADRE) return;   // dans un cadre, la page du dessus s'en charge
   Promise.all(["index.html", "config.js", "horaires-officiels.js"].map(function (f) {
     return fetch(f + "?v=" + Date.now(), {cache: "no-store"}).then(function (r) {
       if (!r.ok) throw new Error(r.status);
