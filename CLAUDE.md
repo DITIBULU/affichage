@@ -13,6 +13,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
   namazvakitleri.diyanet.gov.tr), prioritaires sur le calcul. Mis à jour automatiquement
   chaque lundi par `.github/workflows/horaires-diyanet.yml` (script `outils/`).
   Ordre : İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı.
+- `sw.js` : copie de secours dans la télé, pour un affichage sans wifi (internet reste prioritaire).
 - `affiches/` : images affichées en plein cadre (JPG, PNG, WEBP, SVG), listées dans
   `config.affiches`. Format idéal : paysage 1280×800 ; le portrait est accepté.
 - `logo.jpg` : logo de l'association.

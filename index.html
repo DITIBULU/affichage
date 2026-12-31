@@ -670,21 +670,42 @@ advance();
 /* ---------- Mise à jour automatique ----------
    Toutes les 5 minutes, on regarde si le contenu publié a changé ;
    si oui, l'écran se recharge tout seul (hors moment de prière). */
-/* recharge en contournant le cache du navigateur */
-function recharger() { location.replace(location.pathname + "?v=" + Date.now()); }
+/* Recharge en contournant le cache du navigateur, mais seulement si internet répond :
+   sinon l'affichage en cours reste à l'écran et on réessaie chaque minute. */
+var rechargePrevue = false;
+function recharger() {
+  if (rechargePrevue) return;
+  rechargePrevue = true;
+  (function tenter() {
+    if (ovKey) { setTimeout(tenter, 60000); return; }   // jamais pendant une prière
+    fetch("index.html?v=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+      if (t.indexOf('id="stage"') < 0) throw new Error("page incomplète");
+      location.replace(location.pathname + "?v=" + Date.now());
+    }).catch(function () { setTimeout(tenter, 60000); });
+  })();
+}
 var signature = null;
 function verifierMiseAJour() {
   if (simOffset || ovKey) return;
   Promise.all(["index.html", "config.js", "horaires-officiels.js"].map(function (f) {
-    return fetch(f + "?v=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.text() : ""; });
+    return fetch(f + "?v=" + Date.now(), {cache: "no-store"}).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    });
   })).then(function (t) {
     var s = t.join("|");
-    if (signature === null) signature = s;
+    if (window.COPIE_SECOURS) recharger();   // affichée depuis la copie de secours : internet est revenu
+    else if (signature === null) signature = s;
     else if (s !== signature) recharger();
   }).catch(function () { /* hors ligne : on réessaiera */ });
 }
 verifierMiseAJour();
 setInterval(verifierMiseAJour, 5 * 60000);
+
+/* Copie de secours dans la télé (sw.js) : l'écran s'affiche même sans wifi */
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.register("sw.js").catch(function () { /* non géré par ce navigateur */ });
+}
 })();
 </script>
 </body>
