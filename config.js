@@ -38,8 +38,8 @@ window.CONFIG = {
   afficherKamet: false,     // true = afficher une 2e colonne « Kamet » dans le tableau
   ecranAvantKamet: 15,      // l'écran « Namaza kalan süre » apparaît au plus 15 min avant le début
 
-  /* Vendredi : Cuma namazı remplace Öğle */
-  joumoua: { heure: "13:30", dureeKhutba: 30 },
+  /* Vendredi : heure = "ogle" (à l'heure officielle d'Öğle) ou une heure fixe "HH:MM" */
+  joumoua: { heure: "ogle", dureeKhutba: 30 },
 
   /* Durée de l écran « Namaz kılınıyor / Prière en cours », en minutes, à partir du début de la prière */
   dureeEcranPriere: { fajr: 20, dhuhr: 30, asr: 20, maghrib: 25, isha: 25 },

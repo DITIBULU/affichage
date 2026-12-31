@@ -362,8 +362,10 @@ function calcDay(y, m, d) {
   });
   if (out.vendredi && C.joumoua && C.joumoua.heure) {
     out.ogle = out.adhan.dhuhr;   // heure officielle d'Öğle, gardée dans le tableau
-    var j = C.joumoua.heure.split(":");
-    out.adhan.dhuhr = localTime(y, m, d, +j[0], +j[1]);
+    if (C.joumoua.heure !== "ogle") {   // "ogle" = la Cuma est à l'heure officielle d'Öğle
+      var j = C.joumoua.heure.split(":");
+      out.adhan.dhuhr = localTime(y, m, d, +j[0], +j[1]);
+    }
     out.iqama.dhuhr = out.adhan.dhuhr + val(C.joumoua.dureeKhutba, 30) * 60000;
   }
   return out;
@@ -411,7 +413,7 @@ function renderRows(day) {
   $("rows").innerHTML = PRIERES.map(function (p) {
     /* le vendredi : Öğle garde son heure officielle, la Cuma est dans l'encadré */
     var h = p.k === "dhuhr" && day.ogle ? day.ogle : day.adhan[p.k];
-    var note = p.sun && day.iqama.fajr !== day.adhan.fajr ? "Sabah " + hm(day.iqama.fajr) : p.k === "dhuhr" && day.ogle ? "<i>Cuma</i> " + hm(day.adhan.dhuhr) : "";
+    var note = p.sun && day.iqama.fajr !== day.adhan.fajr ? "Sabah " + hm(day.iqama.fajr) : p.k === "dhuhr" && day.ogle ? "<i>Cuma</i>" + (day.adhan.dhuhr !== day.ogle ? " " + hm(day.adhan.dhuhr) : "") : "";
     return '<div class="row' + (p.sun ? " sun" : "") + '" data-k="' + p.k + '"><div class="n"><span class="fr">' + A(p.fr, p.tr) +
       '</span><span class="tr">' + B(p.fr, p.tr) + "</span>" +
       (note ? '<span class="sb">' + note + "</span>" : "") + '</div><div class="a">' + hm(h) +
@@ -468,7 +470,8 @@ function overlayState(t) {
   for (var i = 0; i < MAIN.length; i++) {
     var k = MAIN[i], q = today.iqama[k];
     /* l'écran d'attente ne s'affiche que dans les dernières minutes avant le kamet */
-    var a = Math.max(today.adhan[k], q - val(C.ecranAvantKamet, 15) * 60000);
+    var hutbe = k === "dhuhr" && today.ogle;   // la hutbe, elle, reste affichée du début à la fin
+    var a = hutbe ? today.adhan[k] : Math.max(today.adhan[k], q - val(C.ecranAvantKamet, 15) * 60000);
     if (t >= a && t < q) return {mode: k === "dhuhr" && today.vendredi && C.joumoua && C.joumoua.heure ? "khutba" : "adhan", k: k, q: q};
     var fin = val(typeof d === "object" && d ? d[k] : d, 10) * 60000;
     if (t >= q && t < q + fin) return {mode: "priere", k: k};

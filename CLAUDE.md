@@ -26,7 +26,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
 - Noms des prières : İmsak, **Güneş** (pas « Sabah »), Öğle, İkindi, Akşam, Yatsı, Cuma.
 - Une seule heure par prière (pas de colonne Kamet, `afficherKamet: false`) ; la prière
   commence à l'heure affichée. Exception : Sabah namazı à heure fixe, 07:30 pour le moment (`iqama.fajr: "07:30"`).
-- Vendredi : la ligne Öğle garde son heure officielle, la Cuma est dans un encadré (« Cuma 13:30 »). Noms : turc puis français sur une ligne, sans alphabet arabe.
+- Vendredi : la ligne Öğle garde son heure officielle, la Cuma est à la même heure (`joumoua.heure: "ogle"`) : encadré « Cuma » en italique, sans heure. Noms : turc puis français sur une ligne, sans alphabet arabe.
 - Hadiths et versets : faire valider par l'imam ; toujours indiquer la source.
 - Tout élément peut être désactivé sans être supprimé avec `actif: false`.
 - Veille de nuit : `config.veille` (écran noir, ou télé éteinte via Fully Kiosk `fully.turnScreenOff`).
