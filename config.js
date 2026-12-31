@@ -41,6 +41,9 @@ window.CONFIG = {
   /* Vendredi : heure = "ogle" (à l'heure officielle d'Öğle) ou une heure fixe "HH:MM" */
   joumoua: { heure: "ogle", dureeKhutba: 30 },
 
+  /* Écran « Namaz kılınıyor / Prière en cours » : false = désactivé (télé du hall),
+     true = à remettre pour une télé dans la salle de prière */
+  afficherEcranPriere: false,
   /* Durée de l écran « Namaz kılınıyor / Prière en cours », en minutes, à partir du début de la prière */
   dureeEcranPriere: { fajr: 20, dhuhr: 30, asr: 20, maghrib: 25, isha: 25 },
   hijriAjustement: 0,       // décaler la date hégirienne de +1 / -1 jour si besoin
