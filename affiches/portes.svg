@@ -81,6 +81,7 @@
     <text x="660" y="254" font-size="62" font-weight="700" fill="#fbf5f2">beklemeyiniz</text>
     <text x="660" y="306" font-size="34" fill="#f4a49b">Ne restez pas devant les portes</text>
 
+    <g transform="translate(0 40)">
     <!-- 1. entrées libres -->
     <g transform="translate(660 360)">
       <circle cx="36" cy="36" r="34" fill="none" stroke="#7fd18b" stroke-width="5"/>
@@ -90,16 +91,10 @@
     <text x="752" y="392" font-size="29" font-weight="600" fill="#fbf5f2">Giriş ve çıkışları açık bırakınız</text>
     <text x="752" y="424" font-size="22" fill="#f4a49b">Laissez les entrées et sorties libres</text>
 
-    <!-- 2. discuter à l'écart -->
-    <g transform="translate(660 476)">
-      <circle cx="36" cy="36" r="34" fill="none" stroke="#7fd18b" stroke-width="5"/>
-      <path d="M16 22h28a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H30l-8 8v-8h-6a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="#fbf5f2"/>
-      <path d="M50 34h4a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-2v6l-6-6h-4" fill="none" stroke="#fbf5f2" stroke-width="4" stroke-linejoin="round"/>
     </g>
-    <text x="752" y="508" font-size="29" font-weight="600" fill="#fbf5f2">Sohbet için kapıdan uzaklaşınız</text>
-    <text x="752" y="540" font-size="22" fill="#f4a49b">Pour discuter, éloignez-vous des portes</text>
 
-    <!-- 3. céder le passage -->
+    <g transform="translate(0 -57)">
+    <!-- 2. céder le passage -->
     <g transform="translate(660 592)">
       <circle cx="36" cy="36" r="34" fill="none" stroke="#7fd18b" stroke-width="5"/>
       <circle cx="30" cy="18" r="6" fill="#fbf5f2"/>
@@ -108,6 +103,8 @@
     </g>
     <text x="752" y="624" font-size="29" font-weight="600" fill="#fbf5f2">Yaşlılara ve çocuklara yol veriniz</text>
     <text x="752" y="656" font-size="22" fill="#f4a49b">Cédez le passage aux aînés et aux enfants</text>
+
+    </g>
 
     <!-- message final -->
     <rect x="660" y="690" width="580" height="70" rx="16" fill="#e8404a"/>

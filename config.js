@@ -82,7 +82,7 @@ window.CONFIG = {
   affiches: [
     { fichier: "affiches/rangs.svg" },
     { fichier: "affiches/stationnement.svg" },
-    { fichier: "affiches/portes.svg" },
+    { fichier: "affiches/portes.svg?v=2" },
     { fichier: "affiches/chaussettes.svg" },
     { fichier: "affiches/telephone.svg" },
     { fichier: "affiches/exemple-affiche.svg", actif: false }
