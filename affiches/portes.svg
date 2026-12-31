@@ -96,8 +96,8 @@
       <path d="M26 16V56M26 38H48V56" fill="none" stroke="#fbf5f2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M12 60L60 12" stroke="#e8404a" stroke-width="6" stroke-linecap="round"/>
     </g>
-    <text x="752" y="508" font-size="29" font-weight="600" fill="#fbf5f2">Kapı önünde oturmayınız</text>
-    <text x="752" y="540" font-size="22" fill="#f4a49b">Ne vous asseyez pas devant la porte</text>
+    <text x="752" y="508" font-size="29" font-weight="600" fill="#fbf5f2">Kapı önlerinde oturmayınız</text>
+    <text x="752" y="540" font-size="22" fill="#f4a49b">Ne vous asseyez pas devant les portes</text>
 
     <!-- 3. céder le passage -->
     <g transform="translate(660 592)">
