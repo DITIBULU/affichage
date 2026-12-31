@@ -82,8 +82,8 @@
       <circle cx="26" cy="24" r="7" fill="#fbf5f2"/><circle cx="46" cy="24" r="7" fill="#fbf5f2"/>
       <path d="M14 56V44q0-8 8-8h8q6 0 6 8v12M36 56V44q0-8 6-8h8q8 0 8 8v12" fill="#fbf5f2"/>
     </g>
-    <text x="752" y="392" font-size="29" font-weight="600" fill="#fbf5f2">Omuz omuza, ayak ayağa</text>
-    <text x="752" y="424" font-size="22" fill="#f4a49b">Épaule contre épaule, pied contre pied</text>
+    <text x="752" y="392" font-size="29" font-weight="600" fill="#fbf5f2">Omuz omuza</text>
+    <text x="752" y="424" font-size="22" fill="#f4a49b">Épaule contre épaule</text>
 
     <!-- 2. premier rang d'abord -->
     <g transform="translate(660 476)">
