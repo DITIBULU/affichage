@@ -23,7 +23,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
 
 ## Règles de contenu
 - Textes **bilingues, turc d'abord** : `{ fr: "…", tr: "…" }` (`languePrincipale: "tr"`).
-- Noms des prières : İmsak, **Güneş** (pas « Sabah »), Öğle, İkindi, Akşam, Yatsı, Cuma.
+- Noms des prières : İmsak, **Sabah Namazı** / Sobh (ligne à part, heure = `iqama.fajr`), **Güneş**, Öğle, İkindi, Akşam, Yatsı, Cuma.
 - Une seule heure par prière (pas de colonne Kamet, `afficherKamet: false`) ; la prière
   commence à l'heure affichée. Exception : Sabah namazı à heure fixe, 07:30 pour le moment (`iqama.fajr: "07:30"`).
 - Vendredi : la ligne Öğle garde son heure officielle, la Cuma est à la même heure (`joumoua.heure: "ogle"`) : encadré « CUMA », sans italique ni heure. Noms : turc puis français sur une ligne, sans alphabet arabe.
@@ -40,7 +40,7 @@ https://ditibulu.github.io/affichage/ — aucune étape de build.
   « ne pas passer devant une personne qui prie », versions petit format chaussettes /
   téléphone / stationnement / rangs (remplacées par les affiches illustrées).
 - Style des affiches SVG : reprendre `affiches/stationnement.svg` ou `chaussettes.svg`
-  (fond bordeaux, accent rouge #e8404a, texte turc en grand, français en dessous).
+  (fond turquoise #0d737e, accent or #ffd97a, rouge réservé aux interdits, texte turc en grand, français en dessous).
 
 ## Tester
 `index.html?simuler=AAAA-MM-JJTHH:MM` simule une date/heure (écran de prière, Cuma).
@@ -52,3 +52,6 @@ republie en 1 à 2 minutes ; l'écran se recharge seul dans les 5 minutes).
 Après une modification : proposer les changements et les fusionner dans `main`, puis
 vérifier que `https://ditibulu.github.io/affichage/config.js` contient la nouveauté.
 L'utilisateur échange en français.
+
+## Apparence
+Thème clair / turquoise choisi le 01/01/2027 (retour des fidèles : ancien bordeaux trop sombre, horaires trop petits, télé à 3 m de haut) : bloc « Thème clair / turquoise » à la fin du `<style>` de `index.html`. Garder les horaires très grands. Ancien modèle : commit 570f560.

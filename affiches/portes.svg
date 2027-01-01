@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
   <defs>
     <radialGradient id="bg" cx="25%" cy="20%" r="90%">
-      <stop offset="0" stop-color="#5a1822"/><stop offset=".55" stop-color="#2a0d12"/><stop offset="1" stop-color="#140507"/>
+      <stop offset="0" stop-color="#1795a0"/><stop offset=".55" stop-color="#0d737e"/><stop offset="1" stop-color="#085660"/>
     </radialGradient>
     <!-- personne vue de face (56 x 146), couleur via fill -->
     <g id="p">
       <circle cx="28" cy="15" r="13" fill="#e9c9a8"/>
       <path d="M14 9a14 9 0 0 1 28 0z" fill="#fbf5f2"/>
       <path d="M2 50Q2 32 18 31H38Q54 32 54 50V104H2Z"/>
-      <rect x="9" y="102" width="15" height="38" fill="#3a1016"/><rect x="32" y="102" width="15" height="38" fill="#3a1016"/>
+      <rect x="9" y="102" width="15" height="38" fill="#0a5d68"/><rect x="32" y="102" width="15" height="38" fill="#0a5d68"/>
       <ellipse cx="16" cy="142" rx="10" ry="5" fill="#fbf5f2"/><ellipse cx="40" cy="142" rx="10" ry="5" fill="#fbf5f2"/>
     </g>
     <!-- porte de mosquée en arc (150 x 236) -->
     <g id="door">
-      <path d="M0 236V70A75 70 0 0 1 150 70V236Z" fill="#120607" stroke="#d4af6a" stroke-width="7"/>
-      <path d="M8 236V74L30 84V236Z" fill="#5a1822" stroke="#d4af6a" stroke-width="2"/>
-      <path d="M142 236V74L120 84V236Z" fill="#5a1822" stroke="#d4af6a" stroke-width="2"/>
+      <path d="M0 236V70A75 70 0 0 1 150 70V236Z" fill="#06424a" stroke="#ffd97a" stroke-width="7"/>
+      <path d="M8 236V74L30 84V236Z" fill="#1795a0" stroke="#ffd97a" stroke-width="2"/>
+      <path d="M142 236V74L120 84V236Z" fill="#1795a0" stroke="#ffd97a" stroke-width="2"/>
     </g>
   </defs>
 
@@ -26,8 +26,8 @@
   <circle cx="82" cy="80" r="20" fill="#7fd18b"/>
   <path d="M72 80l7 7 13-14" fill="none" stroke="#14301a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="114" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#7fd18b">Doğru <tspan fill="#c9efcf" font-weight="400" font-size="24">· Correct</tspan></text>
-  <rect x="60" y="116" width="530" height="256" rx="12" fill="#3b2629"/>
-  <path d="M60 352H590" stroke="#c4aaa8" stroke-opacity=".5" stroke-width="3"/>
+  <rect x="60" y="116" width="530" height="256" rx="12" fill="#1c646d"/>
+  <path d="M60 352H590" stroke="#d2efec" stroke-opacity=".5" stroke-width="3"/>
   <use href="#door" transform="translate(250 120)"/>
   <!-- une personne passe librement -->
   <use href="#p" fill="#fbf5f2" transform="translate(301 229) scale(.84)"/>
@@ -35,10 +35,10 @@
   <path d="M325 364V376" stroke="#7fd18b" stroke-width="0"/>
   <g fill="#7fd18b"><path d="M290 150l35-20 35 20z" opacity="0"/></g>
   <!-- les autres discutent à l'écart -->
-  <use href="#p" fill="#c4aaa8" transform="translate(78 229) scale(.84)"/>
-  <use href="#p" fill="#f4a49b" transform="translate(130 229) scale(.84)"/>
-  <use href="#p" fill="#c4aaa8" transform="translate(470 229) scale(.84)"/>
-  <use href="#p" fill="#f4a49b" transform="translate(522 229) scale(.84)"/>
+  <use href="#p" fill="#d2efec" transform="translate(78 229) scale(.84)"/>
+  <use href="#p" fill="#b5f0ea" transform="translate(130 229) scale(.84)"/>
+  <use href="#p" fill="#d2efec" transform="translate(470 229) scale(.84)"/>
+  <use href="#p" fill="#b5f0ea" transform="translate(522 229) scale(.84)"/>
   <!-- flèches de passage -->
   <g fill="none" stroke="#7fd18b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M228 270h-30M206 258l-12 12 12 12"/>
@@ -49,20 +49,20 @@
   <rect x="40" y="410" width="570" height="350" rx="24" fill="#ffffff" fill-opacity=".04" stroke="#e8404a" stroke-opacity=".7" stroke-width="3"/>
   <circle cx="82" cy="450" r="20" fill="#e8404a"/>
   <path d="M74 442l16 16M90 442l-16 16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-  <text x="114" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#ff7b83">Yanlış <tspan fill="#f4a49b" font-weight="400" font-size="24">· Incorrect</tspan></text>
-  <rect x="60" y="486" width="530" height="256" rx="12" fill="#3b2629"/>
-  <path d="M60 722H590" stroke="#c4aaa8" stroke-opacity=".5" stroke-width="3"/>
+  <text x="114" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#ff7b83">Yanlış <tspan fill="#b5f0ea" font-weight="400" font-size="24">· Incorrect</tspan></text>
+  <rect x="60" y="486" width="530" height="256" rx="12" fill="#1c646d"/>
+  <path d="M60 722H590" stroke="#d2efec" stroke-opacity=".5" stroke-width="3"/>
   <use href="#door" transform="translate(250 490)"/>
   <!-- groupe qui bloque la porte -->
-  <use href="#p" fill="#c4aaa8" transform="translate(240 599) scale(.84)"/>
+  <use href="#p" fill="#d2efec" transform="translate(240 599) scale(.84)"/>
   <use href="#p" fill="#fbf5f2" transform="translate(301 594) scale(.84)"/>
-  <use href="#p" fill="#f4a49b" transform="translate(362 599) scale(.84)"/>
+  <use href="#p" fill="#b5f0ea" transform="translate(362 599) scale(.84)"/>
   <!-- bulles de discussion -->
   <g fill="#fbf5f2">
     <path d="M232 560h56a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-34l-12 10v-10h-10a10 10 0 0 1-10-10v-14a10 10 0 0 1 10-10z"/>
     <path d="M362 552h56a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-10v10l-12-10h-34a10 10 0 0 1-10-10v-14a10 10 0 0 1 10-10z"/>
   </g>
-  <g fill="#5a1822"><circle cx="248" cy="577" r="4"/><circle cx="260" cy="577" r="4"/><circle cx="272" cy="577" r="4"/>
+  <g fill="#1795a0"><circle cx="248" cy="577" r="4"/><circle cx="260" cy="577" r="4"/><circle cx="272" cy="577" r="4"/>
     <circle cx="378" cy="569" r="4"/><circle cx="390" cy="569" r="4"/><circle cx="402" cy="569" r="4"/></g>
   <rect x="230" y="606" width="190" height="122" rx="14" fill="none" stroke="#ff7b83" stroke-width="4" stroke-dasharray="10 7"/>
   <!-- personne bloquée -->
@@ -76,10 +76,10 @@
 
   <!-- ===== Textes ===== -->
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="660" y="104" font-size="26" fill="#e8404a" font-weight="600" letter-spacing="2">Camide edep · Bonne conduite</text>
+    <text x="660" y="104" font-size="26" fill="#ffd97a" font-weight="600" letter-spacing="2">Camide edep · Bonne conduite</text>
     <text x="660" y="184" font-size="62" font-weight="700" fill="#fbf5f2">Kapı önlerinde</text>
     <text x="660" y="254" font-size="62" font-weight="700" fill="#fbf5f2">oturmayınız</text>
-    <text x="660" y="306" font-size="34" fill="#f4a49b">Ne vous asseyez pas devant les portes</text>
+    <text x="660" y="306" font-size="34" fill="#b5f0ea">Ne vous asseyez pas devant les portes</text>
 
     <g transform="translate(0 40)">
     <!-- 1. entrées libres -->
@@ -89,7 +89,7 @@
       <path d="M36 52V30M28 38l8-8 8 8" fill="none" stroke="#7fd18b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <text x="752" y="392" font-size="29" font-weight="600" fill="#fbf5f2">Giriş ve çıkışları açık bırakınız</text>
-    <text x="752" y="424" font-size="22" fill="#f4a49b">Laissez les entrées et sorties libres</text>
+    <text x="752" y="424" font-size="22" fill="#b5f0ea">Laissez les entrées et sorties libres</text>
 
     </g>
 
@@ -102,7 +102,7 @@
       <path d="M42 38l8 2v20" fill="none" stroke="#fbf5f2" stroke-width="4" stroke-linecap="round"/>
     </g>
     <text x="752" y="624" font-size="29" font-weight="600" fill="#fbf5f2">Yaşlılara ve çocuklara yol veriniz</text>
-    <text x="752" y="656" font-size="22" fill="#f4a49b">Cédez le passage aux aînés et aux enfants</text>
+    <text x="752" y="656" font-size="22" fill="#b5f0ea">Cédez le passage aux aînés et aux enfants</text>
 
     </g>
 

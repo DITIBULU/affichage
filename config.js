@@ -85,11 +85,11 @@ window.CONFIG = {
 
   /* ---------- Affiches (images JPG / PNG dans le dossier « affiches ») ---------- */
   affiches: [
-    { fichier: "affiches/rangs.svg" },
-    { fichier: "affiches/stationnement.svg" },
-    { fichier: "affiches/portes.svg?v=5" },
-    { fichier: "affiches/chaussettes.svg" },
-    { fichier: "affiches/telephone.svg" },
+    { fichier: "affiches/rangs.svg?v=6" },
+    { fichier: "affiches/stationnement.svg?v=6" },
+    { fichier: "affiches/portes.svg?v=6" },
+    { fichier: "affiches/chaussettes.svg?v=6" },
+    { fichier: "affiches/telephone.svg?v=6" },
     { fichier: "affiches/exemple-affiche.svg", actif: false }
     // { fichier: "affiches/kermesse.jpg", du: "2026-11-01", au: "2026-11-20" }
   ],

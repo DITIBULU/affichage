@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
   <defs>
     <radialGradient id="bg" cx="25%" cy="20%" r="90%">
-      <stop offset="0" stop-color="#5a1822"/><stop offset=".55" stop-color="#2a0d12"/><stop offset="1" stop-color="#140507"/>
+      <stop offset="0" stop-color="#1795a0"/><stop offset=".55" stop-color="#0d737e"/><stop offset="1" stop-color="#085660"/>
     </radialGradient>
     <g id="sock">
       <!-- chaussette : revers, jambe, pied -->
@@ -10,7 +10,7 @@
       <path d="M0 18H120M0 30H120" stroke="#fbf5f2" stroke-width="3" opacity=".55"/>
       <path d="M0 78H120M0 104H120" stroke="#e8404a" stroke-width="10"/>
       <path d="M232 274Q290 290 280 340Q272 382 222 380L196 376Q216 330 232 274Z" fill="#e8404a"/>
-      <path d="M0 270Q0 330 52 348L64 300Q22 296 0 250Z" fill="#f4a49b"/>
+      <path d="M0 270Q0 330 52 348L64 300Q22 296 0 250Z" fill="#b5f0ea"/>
     </g>
   </defs>
 
@@ -28,11 +28,11 @@
 
   <!-- textes -->
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="660" y="180" font-size="27" fill="#e8404a" font-weight="600" letter-spacing="2">Camide edep · Bonne conduite</text>
+    <text x="660" y="180" font-size="27" fill="#ffd97a" font-weight="600" letter-spacing="2">Camide edep · Bonne conduite</text>
     <text x="660" y="268" font-size="66" font-weight="700" fill="#fbf5f2">Camiye girerken</text>
     <text x="660" y="344" font-size="66" font-weight="700" fill="#fbf5f2">çorap giyiniz</text>
-    <text x="660" y="412" font-size="36" fill="#f4a49b">Portez des chaussettes</text>
-    <text x="660" y="456" font-size="36" fill="#f4a49b">en entrant dans la mosquée</text>
+    <text x="660" y="412" font-size="36" fill="#b5f0ea">Portez des chaussettes</text>
+    <text x="660" y="456" font-size="36" fill="#b5f0ea">en entrant dans la mosquée</text>
 
     <!-- pied nu barré -->
     <g transform="translate(660 520)">
@@ -43,7 +43,7 @@
       <path d="M13 67L67 13" stroke="#e8404a" stroke-width="6" stroke-linecap="round"/>
     </g>
     <text x="764" y="556" font-size="31" font-weight="600" fill="#fbf5f2">Çıplak ayakla girmeyiniz</text>
-    <text x="764" y="590" font-size="24" fill="#f4a49b">Ne pas entrer pieds nus</text>
+    <text x="764" y="590" font-size="24" fill="#b5f0ea">Ne pas entrer pieds nus</text>
 
     <!-- chaussette validée -->
     <g transform="translate(660 630)">
@@ -52,6 +52,6 @@
       <path d="M50 52l8 8 16-18" fill="none" stroke="#7fd18b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <text x="764" y="666" font-size="31" font-weight="600" fill="#fbf5f2">Temizlik ve halılara saygı için</text>
-    <text x="764" y="700" font-size="24" fill="#f4a49b">Par hygiène et respect des tapis</text>
+    <text x="764" y="700" font-size="24" fill="#b5f0ea">Par hygiène et respect des tapis</text>
   </g>
 </svg>

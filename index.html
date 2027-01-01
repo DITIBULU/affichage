@@ -167,6 +167,44 @@ footer{position:relative;display:flex;align-items:center;border-top:1px solid va
 #overlay.priere .ov-tr{font-size:38px;color:rgba(244,164,155,.45);font-weight:400}
 #overlay.priere .ov-clock{font-size:58px;color:rgba(251,245,242,.3);margin-top:30px;font-variant-numeric:tabular-nums}
 #veille{position:absolute;inset:0;z-index:40;background:#000;display:none;cursor:none}
+
+/* ---------- Thème clair / turquoise et grands horaires (télé à 3 m de haut) ---------- */
+:root{
+  --bg:#eef8f7; --deep:#d5eeec; --panel:#fff; --line:rgba(13,127,138,.35);
+  --accent:#0b8793; --accent2:#0a6570; --tr:#0b8793; --text:#0b2f35; --muted:#3d646a; --soft:#3d646a;
+  --glow:11,135,147;
+}
+#stage{background:linear-gradient(180deg,#f6fcfb,#dcf1ef)}
+#stage::before{opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2796%27 height=%2796%27%3E%3Cg fill=%27none%27 stroke=%27%230b8793%27 stroke-width=%271.4%27%3E%3Crect x=%2724%27 y=%2724%27 width=%2748%27 height=%2748%27/%3E%3Crect x=%2724%27 y=%2724%27 width=%2748%27 height=%2748%27 transform=%27rotate(45 48 48)%27/%3E%3C/g%3E%3C/svg%3E")}
+header{background:#0b8793;color:#fff;--tr:#c8f5f0;--muted:#dcf5f2;--accent:#ffd98a;--accent2:#fff;--line:rgba(255,255,255,.4)}
+.logo{width:134px;height:134px;border-radius:26px}
+main{grid-template-columns:minmax(0,1fr) 830px;gap:30px;padding:18px 40px}
+aside{gap:10px}
+.next{display:grid;grid-template-columns:1fr auto;align-items:baseline;white-space:nowrap;padding:12px 30px;
+  background:#0b8793;border:0;color:#fff;--tr:#c8f5f0;--muted:#dcf5f2;--text:#fff;--accent2:#fff}
+.next .lbl{grid-column:1/3;font-size:24px;letter-spacing:.04em}
+.next .nm{gap:14px;justify-content:flex-start;margin:0}
+.next .nm .fr{font-size:54px;line-height:1.1}.next .nm .tr{font-size:36px}
+.next .tm{display:none}.next .cd{font-size:26px}.next .cd b{font-size:52px}
+.one .thead{display:none}
+.rows{flex:1;gap:8px}
+.row{height:auto;flex:1;border:1px solid rgba(13,127,138,.25)}
+.one .row{grid-template-columns:1fr 220px}
+.row .n .fr{font-size:50px;font-weight:600;white-space:nowrap}.row .n .tr{font-size:34px}
+.one .row .a{font-size:72px;line-height:1}
+.row .n .sb{font-size:28px}.row[data-k="dhuhr"] .n .sb{margin-right:20px}
+.row.past{opacity:.82}
+.row.is-next{background:#0b8793;border-color:#0b8793}
+.row.is-next .n .fr,.row.is-next .a{color:#fff}.row.is-next .n .tr{color:#c8f5f0}
+.row.is-next .n .sb{background:#fff;color:#0a6570;border-color:#fff}
+footer{background:#fff}
+.progress{background:rgba(13,127,138,.15)}
+.orn::before,.orn::after{flex:none}
+.affiche{background:#0d737e}.affiche .bg{display:none}
+.conduite li .fr,.annonce .fr.p{color:#1c444b}.ref .fr{color:#1c444b}
+.day{background:#f1faf9}
+#overlay{background:radial-gradient(ellipse at 50% 40%,#1fa9b3 0%,#07616c 75%);color:#fff;
+  --tr:#c8f5f0;--muted:#dcf5f2;--accent2:#fff;--line:rgba(255,255,255,.4)}
 </style>
 </head>
 <body>
@@ -328,6 +366,7 @@ var MAIN = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
 var KEYS = ["fajr", "chourouk", "dhuhr", "asr", "maghrib", "isha"];
 var PRIERES = [
   {k: "fajr", fr: "Fajr", tr: "İmsak", ar: "الفجر", ez: "Sabah Namazı"},
+  {k: "sabah", fr: "Sobh", tr: "Sabah Namazı", ar: "الصبح", ez: "Sabah Namazı"},
   {k: "chourouk", fr: "Chourouk", tr: "Güneş", ar: "الشروق", sun: true},
   {k: "dhuhr", fr: "Dhuhr", tr: "Öğle", ar: "الظهر", ez: "Öğle Namazı"},
   {k: "asr", fr: "Asr", tr: "İkindi", ar: "العصر", ez: "İkindi Namazı"},
@@ -361,6 +400,7 @@ function calcDay(y, m, d) {
     else if (typeof v === "string" && v.indexOf(":") > 0) { var p = v.split(":"); out.iqama[k] = localTime(y, m, d, +p[0], +p[1]); }
     else out.iqama[k] = out.adhan[k] + (Number(v) || 0) * 60000;
   });
+  out.adhan.sabah = out.iqama.sabah = out.iqama.fajr;
   if (out.vendredi && C.joumoua && C.joumoua.heure) {
     out.ogle = out.adhan.dhuhr;   // heure officielle d'Öğle, gardée dans le tableau
     if (C.joumoua.heure !== "ogle") {   // "ogle" = la Cuma est à l'heure officielle d'Öğle
@@ -411,10 +451,10 @@ function finPriere(k) {
 }
 function renderRows(day) {
   day = day || today;
-  $("rows").innerHTML = PRIERES.map(function (p) {
+  $("rows").innerHTML = PRIERES.filter(function (p) { return p.k !== "sabah" || day.adhan.sabah !== day.adhan.fajr; }).map(function (p) {
     /* le vendredi : Öğle garde son heure officielle, la Cuma est dans l'encadré */
     var h = p.k === "dhuhr" && day.ogle ? day.ogle : day.adhan[p.k];
-    var note = p.sun && day.iqama.fajr !== day.adhan.fajr ? "Sabah " + hm(day.iqama.fajr) : p.k === "dhuhr" && day.ogle ? "CUMA" + (day.adhan.dhuhr !== day.ogle ? " " + hm(day.adhan.dhuhr) : "") : "";
+    var note = p.k === "dhuhr" && day.ogle ? "CUMA" + (day.adhan.dhuhr !== day.ogle ? " " + hm(day.adhan.dhuhr) : "") : "";
     return '<div class="row' + (p.sun ? " sun" : "") + '" data-k="' + p.k + '"><div class="n"><span class="fr">' + A(p.fr, p.tr) +
       '</span><span class="tr">' + B(p.fr, p.tr) + "</span>" +
       (note ? '<span class="sb">' + note + "</span>" : "") + '</div><div class="a">' + hm(h) +
@@ -431,7 +471,7 @@ function refreshDays(t) {
   renderRows(); renderDates(t); nextKey = "";
 }
 function nextPrayer(t) {
-  for (var i = 0; i < MAIN.length; i++) if (today.adhan[MAIN[i]] > t) return {k: MAIN[i], day: today, t: today.adhan[MAIN[i]]};
+  var S = ["fajr", "sabah", "dhuhr", "asr", "maghrib", "isha"]; for (var i = 0; i < S.length; i++) if (today.adhan[S[i]] > t) return {k: S[i], day: today, t: today.adhan[S[i]]};
   return {k: "fajr", day: tomorrow, t: tomorrow.adhan.fajr, demain: true};
 }
 function countdown(ms) {
