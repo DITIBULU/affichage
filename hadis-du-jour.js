@@ -7,5 +7,9 @@ window.HADIS_DU_JOUR = {
   "2027-01-01": {
     "tr": "İki haslet vardır ki bir müminde asla beraber olmaz: Cimrilik ve kötü ahlak",
     "source": "Tirmizî, “Birr”, 41"
+  },
+  "2027-01-02": {
+    "tr": "İki haslet vardır ki bir müminde asla beraber olmaz: Cimrilik ve kötü ahlak",
+    "source": "Tirmizî, “Birr”, 41"
   }
 };
